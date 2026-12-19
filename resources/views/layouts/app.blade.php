@@ -41,5 +41,14 @@
     <main class="container py-4">
         @yield('content')
     </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(function () {
+            // jQuery: pesan sukses hilang sendiri setelah 3 detik
+            $('.alert-success').delay(3000).fadeOut(500);
+        });
+    </script>
+    @stack('scripts')
 </body>
 </html>

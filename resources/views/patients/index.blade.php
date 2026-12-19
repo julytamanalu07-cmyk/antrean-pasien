@@ -12,8 +12,13 @@
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
+    <div class="mb-3">
+        <input type="text" id="searchPatient" class="form-control"
+               placeholder="Cari pasien berdasarkan nama, NIK, atau no. HP...">
+    </div>
+
     <div class="card shadow-sm">
-        <table class="table table-hover mb-0">
+        <table class="table table-hover mb-0" id="patientTable">
             <thead class="table-light">
                 <tr>
                     <th>No</th>
@@ -26,7 +31,7 @@
             </thead>
             <tbody>
                 @forelse ($patients as $patient)
-                    <tr>
+                    <tr class="patient-row">
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $patient->name }}</td>
                         <td>{{ $patient->nik }}</td>
@@ -45,7 +50,30 @@
                 @empty
                     <tr><td colspan="6" class="text-center text-muted py-4">Belum ada data pasien.</td></tr>
                 @endforelse
+                <tr id="noResult" style="display: none;">
+                    <td colspan="6" class="text-center text-muted py-4">Pasien tidak ditemukan.</td>
+                </tr>
             </tbody>
         </table>
     </div>
 @endsection
+
+@push('scripts')
+    <script>
+        $(function () {
+            // jQuery: live search, tabel tersaring saat mengetik tanpa reload
+            $('#searchPatient').on('input', function () {
+                var keyword = $(this).val().toLowerCase();
+                var found = 0;
+
+                $('#patientTable tbody tr.patient-row').each(function () {
+                    var match = $(this).text().toLowerCase().indexOf(keyword) > -1;
+                    $(this).toggle(match);
+                    if (match) found++;
+                });
+
+                $('#noResult').toggle(found === 0 && $('.patient-row').length > 0);
+            });
+        });
+    </script>
+@endpush
