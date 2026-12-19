@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Patient;
 use App\Models\Queue;
 use App\Models\Schedule;
+use App\Services\CaptchaService;
 use App\Services\QueueService;
 use DomainException;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -53,22 +55,33 @@ class PublicController extends Controller
         return view('public.status', compact('searched', 'patient', 'queues'));
     }
 
-    public function takeForm(): View
+    public function takeForm(CaptchaService $captcha): View
     {
         $today = QueueService::todayName();
 
         return view('public.take', [
             'today' => $today,
             'schedules' => Schedule::with('doctor')->where('day', $today)->get(),
+            'captcha' => $captcha->generate(),
         ]);
     }
 
-    public function take(Request $request, QueueService $service): RedirectResponse
+    public function captcha(CaptchaService $captcha): JsonResponse
+    {
+        return response()->json(['question' => $captcha->generate()]);
+    }
+
+    public function take(Request $request, QueueService $service, CaptchaService $captcha): RedirectResponse
     {
         $data = $request->validate([
             'nik' => ['required', 'digits:16'],
             'schedule_id' => ['required', 'exists:schedules,id'],
+            'captcha' => ['required', 'numeric'],
         ]);
+
+        if (! $captcha->verify($data['captcha'])) {
+            return back()->withErrors(['captcha' => 'Jawaban captcha salah. Coba lagi.'])->withInput();
+        }
 
         $patient = Patient::where('nik', $data['nik'])->first();
 

@@ -15,6 +15,7 @@ Route::get('/jadwal-dokter', [PublicController::class, 'schedules'])->name('publ
 Route::get('/cek-antrean', [PublicController::class, 'status'])->name('public.status');
 Route::get('/ambil-antrean', [PublicController::class, 'takeForm'])->name('public.take');
 Route::post('/ambil-antrean', [PublicController::class, 'take'])->middleware('throttle:10,1')->name('public.take.store');
+Route::get('/captcha', [PublicController::class, 'captcha'])->middleware('throttle:30,1')->name('public.captcha');
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.process');
