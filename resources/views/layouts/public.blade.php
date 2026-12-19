@@ -10,10 +10,13 @@
 <body class="bg-light">
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
-            <a class="navbar-brand" href="{{ route('home') }}">{{ config('app.name') }}</a>
+            <a class="navbar-brand" href="{{ route('home') }}">
+                <i class="bi bi-heart-pulse-fill me-1"></i>{{ config('app.name') }}
+            </a>
             <ul class="navbar-nav me-auto ms-3 flex-row gap-3">
                 <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Beranda</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ route('public.schedules') }}">Jadwal Dokter</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('public.take') }}">Ambil Antrean</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ route('public.status') }}">Cek Antrean</a></li>
             </ul>
             <a href="{{ route('login') }}" class="btn btn-sm btn-light">Login Petugas</a>
@@ -21,6 +24,10 @@
     </nav>
 
     <main class="container py-4">
+        @if (session('success'))
+            <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
+
         @yield('content')
     </main>
 

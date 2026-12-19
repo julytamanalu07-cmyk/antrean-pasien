@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Patient;
 use App\Models\Queue;
 use App\Models\Schedule;
+use App\Services\QueueService;
+use DomainException;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -48,5 +51,38 @@ class PublicController extends Controller
         }
 
         return view('public.status', compact('searched', 'patient', 'queues'));
+    }
+
+    public function takeForm(): View
+    {
+        $today = QueueService::todayName();
+
+        return view('public.take', [
+            'today' => $today,
+            'schedules' => Schedule::with('doctor')->where('day', $today)->get(),
+        ]);
+    }
+
+    public function take(Request $request, QueueService $service): RedirectResponse
+    {
+        $data = $request->validate([
+            'nik' => ['required', 'digits:16'],
+            'schedule_id' => ['required', 'exists:schedules,id'],
+        ]);
+
+        $patient = Patient::where('nik', $data['nik'])->first();
+
+        if (! $patient) {
+            return back()->withErrors(['nik' => 'NIK belum terdaftar. Silakan daftar dulu ke petugas.'])->withInput();
+        }
+
+        try {
+            $queue = $service->take($patient->id, Schedule::findOrFail($data['schedule_id']));
+        } catch (DomainException $e) {
+            return back()->withErrors(['schedule_id' => $e->getMessage()])->withInput();
+        }
+
+        return redirect()->route('public.status', ['nik' => $patient->nik])
+            ->with('success', "Berhasil! Nomor antreanmu: {$queue->queue_number}.");
     }
 }
