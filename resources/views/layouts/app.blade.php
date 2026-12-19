@@ -5,24 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') - {{ config('app.name') }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        body { background: #f4f7fb; }
+        .navbar { background: linear-gradient(90deg, #0d6efd, #0a4fc4); }
+        .navbar .nav-link { color: rgba(255, 255, 255, .8); }
+        .navbar .nav-link:hover { color: #fff; }
+        .card { border: 0; border-radius: .75rem; }
+    </style>
 </head>
-<body class="bg-light">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark d-print-none">
         <div class="container">
-            <a class="navbar-brand" href="{{ route('dashboard') }}">{{ config('app.name') }}</a>
+            <a class="navbar-brand fw-bold" href="{{ route('dashboard') }}">
+                <i class="bi bi-heart-pulse-fill me-1"></i>{{ config('app.name') }}
+            </a>
             <ul class="navbar-nav me-auto ms-3 flex-row gap-3">
-    <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a></li>
-    <li class="nav-item"><a class="nav-link" href="{{ route('doctors.index') }}">Dokter</a></li>
-    <li class="nav-item"><a class="nav-link" href="{{ route('patients.index') }}">Pasien</a></li>
-    <li class="nav-item"><a class="nav-link" href="{{ route('schedules.index') }}">Jadwal</a></li>
-    <li class="nav-item"><a class="nav-link" href="{{ route('queues.index') }}">Antrean</a></li>
-    <li class="nav-item"><a class="nav-link" href="{{ route('reports.index') }}">Laporan</a></li>
-</ul>
+                <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('doctors.index') }}"><i class="bi bi-person-badge"></i> Dokter</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('patients.index') }}"><i class="bi bi-people"></i> Pasien</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('schedules.index') }}"><i class="bi bi-calendar-week"></i> Jadwal</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('queues.index') }}"><i class="bi bi-list-ol"></i> Antrean</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('reports.index') }}"><i class="bi bi-file-earmark-bar-graph"></i> Laporan</a></li>
+            </ul>
             <div class="d-flex align-items-center text-white">
-                <span class="me-3">{{ auth()->user()->name }} ({{ auth()->user()->role }})</span>
+                <span class="me-3"><i class="bi bi-person-circle"></i> {{ auth()->user()->name }} ({{ auth()->user()->role }})</span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button class="btn btn-sm btn-light">Logout</button>
+                    <button class="btn btn-sm btn-light"><i class="bi bi-box-arrow-right"></i> Logout</button>
                 </form>
             </div>
         </div>

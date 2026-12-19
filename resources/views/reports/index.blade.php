@@ -3,9 +3,18 @@
 @section('title', 'Laporan Antrean')
 
 @section('content')
-    <h4 class="mb-3">Laporan Antrean</h4>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">Laporan Antrean</h4>
+        <button type="button" onclick="window.print()" class="btn btn-outline-primary d-print-none">
+            Cetak / Simpan PDF
+        </button>
+    </div>
 
-    <div class="card shadow-sm mb-3">
+    <p class="text-muted">
+        Periode: {{ \Carbon\Carbon::parse($from)->format('d-m-Y') }} s/d {{ \Carbon\Carbon::parse($to)->format('d-m-Y') }}
+    </p>
+
+    <div class="card shadow-sm mb-3 d-print-none">
         <div class="card-body">
             <form method="GET" action="{{ route('reports.index') }}" class="row g-2 align-items-end">
                 <div class="col-md-3">

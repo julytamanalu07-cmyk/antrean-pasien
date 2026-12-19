@@ -10,8 +10,7 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ScheduleController;
 use Illuminate\Support\Facades\Route;
 
-// Route::get('/', [PublicController::class, 'home'])->name('home');
-Route::get('/', [AuthController::class, 'showLogin'])->name('login');
+Route::get('/', [PublicController::class, 'home'])->name('home');
 Route::get('/jadwal-dokter', [PublicController::class, 'schedules'])->name('public.schedules');
 Route::get('/cek-antrean', [PublicController::class, 'status'])->name('public.status');
 
